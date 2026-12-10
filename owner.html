@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!--
+    ============================================
+    ملاعبنا - صفحة صاحب الملعب
+    Pitch Owner Dashboard Page
+    ============================================
+    This page allows pitch owners to:
+    - View their pitches and schedules
+    - Manage bookings
+    - See statistics
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملاعبنا - لوحة تحكم صاحب الملعب</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="ownerPageLoaded()">
+
+    <!-- Header -->
+    <header id="owner-header">
+        <marquee direction="left" scrollamount="4" class="announcement-banner owner-banner">
+            📊 لوحة تحكم صاحب الملعب | إدارة الحجوزات والمواعيد | تقارير الأداء
+        </marquee>
+
+        <center>
+            <h1 class="site-title">⚽ ملاعبنا - المالك</h1>
+            <h2>لوحة تحكم صاحب الملعب</h2>
+        </center>
+
+        <hr/>
+
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="index.html">← العودة للصفحة الرئيسية</a></li>
+                <li><a href="#schedule">جدول المواعيد</a></li>
+                <li><a href="#stats">الإحصائيات</a></li>
+                <li><a href="#manage">إدارة الملعب</a></li>
+            </ul>
+        </nav>
+        <hr/>
+    </header>
+
+    <!-- Owner Welcome -->
+    <section class="welcome-section">
+        <h2 class="section-title">مرحباً بك، <span id="ownerName">صاحب الملعب</span></h2>
+        <p>يمكنك من هنا إدارة ملاعبك ومتابعة الحجوزات.</p>
+    </section>
+
+    <!-- Schedule Table -->
+    <section id="schedule" class="schedule-section">
+        <h2 class="section-title">📅 جدول مواعيد اليوم</h2>
+
+        <table class="schedule-table" border="1">
+            <caption>حجوزات اليوم - <span id="todayDate"></span></caption>
+            <thead>
+                <tr>
+                    <th>الوقت</th>
+                    <th>الملعب</th>
+                    <th>العميل</th>
+                    <th>الحالة</th>
+                    <th>المدفوع</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>6:00 - 7:00 ص</td>
+                    <td>ملعب 1</td>
+                    <td>أحمد محمد</td>
+                    <td class="status-confirmed">مؤكد</td>
+                    <td>300 ج.م</td>
+                </tr>
+                <tr>
+                    <td>7:00 - 8:00 ص</td>
+                    <td>ملعب 2</td>
+                    <td>فريق النجوم</td>
+                    <td class="status-confirmed">مؤكد</td>
+                    <td>450 ج.م</td>
+                </tr>
+                <tr>
+                    <td>8:00 - 9:00 ص</td>
+                    <td>ملعب 1</td>
+                    <td>---</td>
+                    <td class="status-available">متاح</td>
+                    <td>---</td>
+                </tr>
+                <tr>
+                    <td>9:00 - 10:00 ص</td>
+                    <td>ملعب 3</td>
+                    <td>محمد علي</td>
+                    <td class="status-pending">قيد الانتظار</td>
+                    <td>200 ج.م</td>
+                </tr>
+                <tr>
+                    <td>10:00 - 11:00 ص</td>
+                    <td>ملعب 2</td>
+                    <td>فريق الصقور</td>
+                    <td class="status-confirmed">مؤكد</td>
+                    <td>450 ج.م</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Statistics -->
+    <section id="stats" class="stats-section">
+        <h2 class="section-title">📊 إحصائيات الأداء</h2>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3>إجمالي الحجوزات</h3>
+                <p class="stat-number" id="totalBookings">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>الإيرادات اليوم</h3>
+                <p class="stat-number" id="todayRevenue">0 ج.م</p>
+            </div>
+            <div class="stat-box">
+                <h3>نسبة الإشغال</h3>
+                <p class="stat-number" id="occupancyRate">0%</p>
+            </div>
+        </div>
+
+        <!-- Interactive Stats Calculator -->
+        <div class="demo-box">
+            <h3>🧮 حاسبة الإيرادات</h3>
+            <p>أدخل عدد الحجوزات لكل فترة:</p>
+            <label>صباحي: <input type="number" id="morningCount" value="0" min="0" style="width: 60px;"></label>
+            <label>مسائي: <input type="number" id="afternoonCount" value="0" min="0" style="width: 60px;"></label>
+            <label>ليلي: <input type="number" id="eveningCount" value="0" min="0" style="width: 60px;"></label>
+            <br><br>
+            <button onclick="calculateRevenue()" class="demo-btn">احسب الإجمالي</button>
+            <div id="revenueResult" class="result-box"></div>
+        </div>
+    </section>
+
+    <!-- Management Section -->
+    <section id="manage" class="manage-section">
+        <h2 class="section-title">⚙️ إدارة الملعب</h2>
+
+        <div class="manage-grid">
+            <!-- Add New Pitch -->
+            <div class="manage-box">
+                <h3>➕ إضافة ملعب جديد</h3>
+                <form onsubmit="return addNewPitch()">
+                    <label for="newPitchName">اسم الملعب:</label>
+                    <input type="text" id="newPitchName" required>
+
+                    <label for="newPitchType">النوع:</label>
+                    <select id="newPitchType">
+                        <option value="natural">عشب طبيعي</option>
+                        <option value="artificial">عشب صناعي</option>
+                        <option value="indoor">خماسي مغطى</option>
+                    </select>
+
+                    <label for="newPitchPrice">السعر/ساعة:</label>
+                    <input type="number" id="newPitchPrice" min="100" required>
+
+                    <input type="submit" value="إضافة الملعب" class="btn-submit">
+                </form>
+                <div id="pitchList" class="result-box"></div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="manage-box">
+                <h3>⚡ إجراءات سريعة</h3>
+                <div class="button-group">
+                    <button onclick="markMaintenance()" class="demo-btn">وضع الصيانة</button>
+                    <button onclick="viewAllBookings()" class="demo-btn">عرض كل الحجوزات</button>
+                    <button onclick="generateReport()" class="demo-btn">تقرير شهري</button>
+                </div>
+                <div id="actionResult" class="result-box"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <hr/>
+        <p>&copy; 2024 ملاعبنا - لوحة تحكم المالك</p>
+        <script>
+            document.write('<p>Owner panel loaded at: ' + new Date().toLocaleTimeString() + '</p>');
+        </script>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

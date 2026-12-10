@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!--
+    ============================================
+    ملاعبنا - Football Pitch Booking System
+    Main Page: For Players (People who rent pitches)
+    ============================================
+    This project demonstrates:
+    - HTML5 structure with all text formatting tags
+    - Complete CSS styling (external, internal, inline)
+    - Vanilla JavaScript (ES5) with all required features
+    - Two pages: index.html (players) & owner.html (pitch owner)
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملاعبنا - احجز ملعبك الآن</title>
+
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 
+        Internal Style Block 
+        Demonstrating the second method of CSS application
+    -->
+    <style>
+        /* Internal CSS: Special announcement styling */
+        .special-offer {
+            background-color: #ffd700;
+            color: #333;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<!-- onload event: triggers when page finishes loading -->
+<body onload="pageLoaded()">
+
+    <!-- 
+        ========== HEADER SECTION ==========
+        Demonstrates: h1-h6, formatting tags, marquee
+    -->
+    <header id="main-header">
+        <!-- Scrolling announcement banner using marquee -->
+        <marquee direction="left" scrollamount="5" class="announcement-banner">
+            🎉 عروض خاصة! خصم 20% على الحجوزات الصباحية | احجز ملعبك الآن واستمتع بأفضل تجربة كرة قدم | اتصل بنا: 0100-123-4567
+        </marquee>
+
+        <center>
+            <h1 class="site-title">⚽ ملاعبنا ⚽</h1>
+            <h2>منصة حجز ملاعب كرة القدم</h2>
+            <h3>للشباب والأصدقاء</h3>
+            <h4>أفضل الملاعب في المدينة</h4>
+            <h5>حجز سهل وسريع</h5>
+            <h6>خدمة على مدار الساعة</h6>
+        </center>
+
+        <hr/>
+
+        <!-- Navigation Menu -->
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="#booking">احجز الآن</a></li>
+                <li><a href="#pitches">ملاعبنا</a></li>
+                <li><a href="#pricing">الأسعار</a></li>
+                <li><a href="owner.html">صفحة صاحب الملعب</a></li>
+                <li><a href="https://www.fifa.com" target="_blank">FIFA Official</a></li>
+                <li><a href="mailto:info@malaebna.com">راسلنا</a></li>
+            </ul>
+        </nav>
+
+        <hr/>
+    </header>
+
+    <!-- 
+        ========== WELCOME SECTION ==========
+        Demonstrates: text formatting tags, paragraphs, inline styles
+    -->
+    <section class="welcome-section">
+        <h2 class="section-title">أهلاً بكم في <mark>ملاعبنا</mark></h2>
+
+        <p style="text-align: center; font-size: 18px;">
+            <!-- Inline style demonstration -->
+            <b>ملاعبنا</b> هي المنصة <strong>الأولى</strong> لحجز ملاعب كرة القدم في مصر. 
+            نوفر لك <i>أفضل الملاعب</i> بأسعار <em>مناسبة</em> للجميع.
+        </p>
+
+        <p class="highlight-text">
+            سواء كنت تلعب مع <u>أصدقائك</u> أو تشارك في <del>دوري</del> <ins>بطولة</ins>، 
+            لدينا الملعب المناسب لك. احجز الآن واستمتع بتجربة <sup>2</sup> رائعة مع 
+            H<sub>2</sub>O في الملعب!
+        </p>
+
+        <!-- Preformatted text demonstration -->
+        <pre class="ascii-art">
+    _______________________
+   |                       |
+   |    ⚽  ملاعبنا  ⚽    |
+   |_______________________|
+        </pre>
+    </section>
+
+    <!-- 
+        ========== PITCHES LISTING ==========
+        Demonstrates: Lists (ordered, unordered, nested, description)
+    -->
+    <section id="pitches" class="pitches-section">
+        <h2 class="section-title">🏟️ ملاعبنا المتاحة</h2>
+
+        <div class="content-box">
+            <h3>أنواع الملاعب:</h3>
+
+            <!-- Ordered List with Roman numerals -->
+            <ol type="I" start="1" class="roman-list">
+                <li>ملعب عشب طبيعي</li>
+                <li>ملعب عشب صناعي</li>
+                <li>ملعب ترابي</li>
+                <li>ملعب خماسي مغطى</li>
+            </ol>
+
+            <!-- Unordered List with square bullets -->
+            <h3>مرافقنا:</h3>
+            <ul type="square" class="square-list">
+                <li>غرف تغيير ملابس</li>
+                <li>دورات مياه نظيفة</li>
+                <li>موقف سيارات</li>
+                <li>كافتيريا</li>
+            </ul>
+
+            <!-- Nested List -->
+            <h3>خدمات إضافية:</h3>
+            <ul class="nested-list">
+                <li>تأجير المعدات
+                    <ul>
+                        <li>كرات قدم</li>
+                        <li>أحذية رياضية</li>
+                        <li>قمصان الفرق</li>
+                    </ul>
+                </li>
+                <li>خدمات التصوير
+                    <ul>
+                        <li>تصوير المباريات</li>
+                        <li>لقطات بطيئة</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Description List -->
+            <h3>تفاصيل الحجز:</h3>
+            <dl class="description-list">
+                <dt>الحجز المسبق</dt>
+                <dd>يجب الحجز قبل 24 ساعة على الأقل</dd>
+
+                <dt>الدفع</dt>
+                <dd>نقداً عند الوصول أو بطاقة</dd>
+
+                <dt>الإلغاء</dt>
+                <dd>يمكن الإلغاء مجاناً قبل 12 ساعة</dd>
+            </dl>
+        </div>
+    </section>
+
+    <!-- 
+        ========== PRICING TABLE ==========
+        Demonstrates: Complex table with colspan and rowspan
+    -->
+    <section id="pricing" class="pricing-section">
+        <h2 class="section-title">💰 جدول الأسعار</h2>
+
+        <table class="pricing-table" border="1">
+            <caption>أسعار حجز الملاعب (بالجنيه المصري)</caption>
+
+            <thead>
+                <tr>
+                    <th rowspan="2">نوع الملعب</th>
+                    <th colspan="3">الأسعار حسب الوقت</th>
+                    <th rowspan="2">السعة</th>
+                </tr>
+                <tr>
+                    <th>صباحي (6ص-12م)</th>
+                    <th>مسائي (12م-6م)</th>
+                    <th>ليلي (6م-12ص)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>عشب طبيعي</td>
+                    <td>300</td>
+                    <td>450</td>
+                    <td>600</td>
+                    <td>22 لاعب</td>
+                </tr>
+                <tr>
+                    <td>عشب صناعي</td>
+                    <td>250</td>
+                    <td>400</td>
+                    <td>500</td>
+                    <td>14 لاعب</td>
+                </tr>
+                <tr>
+                    <td>خماسي مغطى</td>
+                    <td>200</td>
+                    <td>350</td>
+                    <td>450</td>
+                    <td>10 لاعبين</td>
+                </tr>
+                <tr>
+                    <td colspan="4"><strong>خصم الطلاب (ببطاقة جامعية)</strong></td>
+                    <td>25%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Second table demonstrating border-spacing and empty-cells -->
+        <h3>مواعيد الصيانة الأسبوعية:</h3>
+        <table class="maintenance-table">
+            <tr>
+                <th>اليوم</th>
+                <th>الوقت</th>
+                <th>الملعب</th>
+            </tr>
+            <tr>
+                <td>الاثنين</td>
+                <td>6:00 - 9:00 ص</td>
+                <td>الملعب 1</td>
+            </tr>
+            <tr>
+                <td>الأربعاء</td>
+                <td></td>
+                <td>الملعب 2</td>
+            </tr>
+            <tr>
+                <td>الجمعة</td>
+                <td>7:00 - 10:00 ص</td>
+                <td></td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 
+        ========== BOOKING FORM ==========
+        Demonstrates: Complete form with all input types
+    -->
+    <section id="booking" class="booking-section">
+        <h2 class="section-title">📋 نموذج الحجز</h2>
+
+        <form id="bookingForm" class="booking-form" onsubmit="return validateForm()">
+            <!-- Text input -->
+            <div class="form-group">
+                <label for="fullname">الاسم الكامل:</label>
+                <input type="text" id="fullname" name="fullname" placeholder="أدخل اسمك" required>
+            </div>
+
+            <!-- Password input -->
+            <div class="form-group">
+                <label for="password">كلمة المرور:</label>
+                <input type="password" id="password" name="password" placeholder="6 أحرف على الأقل" required>
+            </div>
+
+            <!-- Radio buttons -->
+            <div class="form-group">
+                <label>نوع الملعب:</label>
+                <input type="radio" id="natural" name="pitchtype" value="natural">
+                <label for="natural">عشب طبيعي</label>
+
+                <input type="radio" id="artificial" name="pitchtype" value="artificial" checked>
+                <label for="artificial">عشب صناعي</label>
+
+                <input type="radio" id="indoor" name="pitchtype" value="indoor">
+                <label for="indoor">خماسي مغطى</label>
+            </div>
+
+            <!-- Checkboxes -->
+            <div class="form-group">
+                <label>خدمات إضافية:</label>
+                <input type="checkbox" id="referee" name="services" value="referee">
+                <label for="referee">حكم</label>
+
+                <input type="checkbox" id="balls" name="services" value="balls">
+                <label for="balls">كرات إضافية</label>
+
+                <input type="checkbox" id="photography" name="services" value="photography">
+                <label for="photography">تصوير</label>
+            </div>
+
+            <!-- Select dropdown with selected option -->
+            <div class="form-group">
+                <label for="timeSlot">الوقت المفضل:</label>
+                <select id="timeSlot" name="timeSlot" onchange="updateTimeDisplay()">
+                    <option value="">-- اخنر الوقت --</option>
+                    <option value="morning" selected>صباحي (6ص - 12م)</option>
+                    <option value="afternoon">مسائي (12م - 6م)</option>
+                    <option value="evening">ليلي (6م - 12ص)</option>
+                </select>
+                <p id="timeDisplay" class="time-display">الوقت المختار: صباحي</p>
+            </div>
+
+            <!-- Textarea -->
+            <div class="form-group">
+                <label for="notes">ملاحظات إضافية:</label>
+                <textarea id="notes" name="notes" rows="4" cols="40" placeholder="أي طلبات خاصة؟"></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-buttons">
+                <input type="submit" value="تأكيد الحجز" class="btn-submit">
+                <input type="reset" value="مسح النموذج" class="btn-reset">
+                <input type="button" value="احسب السعر" class="btn-calc" onclick="calculatePrice()">
+            </div>
+        </form>
+
+        <div id="formResult" class="form-result"></div>
+    </section>
+
+    <!-- 
+        ========== MULTIMEDIA SECTION ==========
+        Demonstrates: video and audio elements
+    -->
+    <section class="media-section">
+        <h2 class="section-title">🎬 شاهد واستمع</h2>
+
+        <div class="media-container">
+            <!-- Video element -->
+            <div class="video-box">
+                <h3>جولة في ملاعبنا:</h3>
+                <video controls width="400" height="250">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+            </div>
+
+            <!-- Audio element -->
+            <div class="audio-box">
+                <h3>أجواء الملعب:</h3>
+                <audio controls>
+                    <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+                    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                    متصفحك لا يدعم تشغيل الصوت.
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ========== INTERACTIVE JAVASCRIPT DEMOS ==========
+        Demonstrates: All JS features
+    -->
+    <section class="interactive-section">
+        <h2 class="section-title">⚡ تجارب تفاعلية</h2>
+
+        <!-- Array Manipulation Demo -->
+        <div class="demo-box">
+            <h3>🎯 إدارة قائمة اللاعبين (Array Methods)</h3>
+            <p>اللاعبون المسجلون: <span id="playersDisplay">[]</span></p>
+            <div class="button-group">
+                <button onclick="addPlayer()" class="demo-btn">إضافة لاعب (push)</button>
+                <button onclick="removeLastPlayer()" class="demo-btn">حذف الأخير (pop)</button>
+                <button onclick="removeFirstPlayer()" class="demo-btn">حذف الأول (shift)</button>
+                <button onclick="addPlayerFirst()" class="demo-btn">إضافة في البداية (unshift)</button>
+                <button onclick="reversePlayers()" class="demo-btn">عكس القائمة (reverse)</button>
+            </div>
+            <p>عدد اللاعبين: <span id="playerCount">0</span></p>
+        </div>
+
+        <!-- String Manipulation Demo -->
+        <div class="demo-box">
+            <h3>📝 محلل النصوص (String Methods)</h3>
+            <input type="text" id="textInput" placeholder="أدخل نصاً للتحليل" onfocus="highlightInput(this)" onblur="unhighlightInput(this)">
+            <div class="button-group">
+                <button onclick="analyzeText()" class="demo-btn">تحليل النص</button>
+                <button onclick="convertCase('upper')" class="demo-btn">حروف كبيرة</button>
+                <button onclick="convertCase('lower')" class="demo-btn">حروف صغيرة</button>
+                <button onclick="replaceText()" class="demo-btn">استبدال</button>
+                <button onclick="splitText()" class="demo-btn">تقسيم</button>
+            </div>
+            <div id="textResult" class="result-box"></div>
+        </div>
+
+        <!-- Scroll Demo -->
+        <div class="demo-box">
+            <h3>📜 شروط الاستخدام (جرب التمرير)</h3>
+            <div class="scroll-box" onscroll="updateScrollStatus()">
+                <p>1. يجب الحجز قبل 24 ساعة على الأقل.</p>
+                <p>2. الدفع نقداً عند الوصول.</p>
+                <p>3. يمنع التدخين داخل الملعب.</p>
+                <p>4. يلتزم اللاعبون بالزي الرياضي.</p>
+                <p>5. يمنع إدخال أطعمة سريعة.</p>
+                <p>6. يجب إخلاء الملعب في الوقت المحدد.</p>
+                <p>7. الملعب غير مسؤول عن الممتلكات الشخصية.</p>
+                <p>8. يجب احترام الحكم والإدارة.</p>
+                <p>9. يمنع السباب أو التلفظ البذيء.</p>
+                <p>10. يحق للإدارة طرد أي مخالف.</p>
+                <p>11. يمكن إلغاء الحجز قبل 12 ساعة.</p>
+                <p>12. في حالة الأعطال، يتم التعويض.</p>
+            </div>
+            <p id="scrollStatus">حالة التمرير: 0%</p>
+        </div>
+
+        <!-- Visibility Toggle Demo -->
+        <div class="demo-box">
+            <h3>👁️ إظهار/إخفاء العناصر</h3>
+            <button onclick="toggleSecret()" class="demo-btn">إظهار/إخفاء الرسالة السرية</button>
+            <p id="secretMessage" class="secret-message">🎁 كود الخصم: GOAL2024</p>
+        </div>
+
+        <!-- Loops Demo -->
+        <div class="demo-box">
+            <h3>🔁 عرض الملاعب المتاحة (Loops)</h3>
+            <button onclick="showPitchesWithLoops()" class="demo-btn">عرض الملاعب بثلاث حلقات</button>
+            <div id="loopsResult" class="result-box"></div>
+        </div>
+    </section>
+
+    <!-- 
+        ========== FLOAT DEMO ==========
+        Demonstrates: float property for text wrapping
+    -->
+    <section class="article-section">
+        <h2 class="section-title">📰 آخر الأخبار</h2>
+
+        <article class="news-article">
+            <img src="https://via.placeholder.com/150/0066cc/ffffff?text=Football" width="150" height="150" border="2" alt="Football" class="float-left">
+            <h3>افتتاح ملعب جديد!</h3>
+            <p>
+                يسرنا أن نعلن عن افتتاح ملعبنا الجديد بمواصفات عالمية. 
+                الملعب مجهز بأحدث أنظمة الإضاءة والتبريد، مع عشب طبيعي 
+                مستورد من هولندا. يتسع الملعب لـ 22 لاعباً ويوفر 
+                غرف تغيير مجهزة بالكامل.
+            </p>
+            <p>
+                ندعوكم لحضور حفل الافتتاح يوم الجمعة القادم. 
+                سيكون هناك مباراة استعراضية بين فريقي النجوم 
+                والشباب، مع توزيع هدايا مجانية على الحاضرين.
+            </p>
+            <div class="clearfix"></div>
+        </article>
+
+        <article class="news-article">
+            <img src="https://via.placeholder.com/150/cc6600/ffffff?text=Trophy" width="150" height="150" border="2" alt="Trophy" class="float-right">
+            <h3>بطولة الصيف 2024</h3>
+            <p>
+                انطلقت بطولة الصيف بنجاح كبير! شارك 16 فريقاً 
+                في منافسات قوية ومثيرة. تأهل فريق النسور إلى 
+                النهائي بعد فوزه على فريق الصقور 3-1.
+            </p>
+            <p>
+                النهائي الكبير سيكون يوم السبت القادم على ملعبنا 
+                الرئيسي. نتوقع حضوراً جماهيرياً كبيراً. 
+                الدخول مجاني للجميع!
+            </p>
+            <div class="clearfix"></div>
+        </article>
+    </section>
+
+    <!-- 
+        ========== FOOTER ==========
+    -->
+    <footer class="site-footer">
+        <hr/>
+        <p>&copy; 2024 ملاعبنا - جميع الحقوق محفوظة</p>
+        <p>للتواصل: <a href="mailto:info@malaebna.com">info@malaebna.com</a></p>
+
+        <!-- 
+            document.write() demonstration 
+            Safe usage: inside a script at the end of body
+        -->
+        <script>
+            // This is safe because page is already loaded
+            document.write('<p class="footer-note">Page loaded on: ' + new Date().toLocaleDateString() + '</p>');
+        </script>
+    </footer>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+
+    <!-- 
+        Inline Script Block 
+        Demonstrating typeof() and prompt()
+    -->
+    <script>
+        // Single-line comment: Check data types
+        var siteName = "ملاعبنا";
+        var pitchCount = 5;
+        var isOpen = true;
+
+        /*
+            Multi-line comment:
+            Using typeof() to check variable types
+            This is required by the project specifications
+        */
+        console.log("Type of siteName: " + typeof(siteName)); // string
+        console.log("Type of pitchCount: " + typeof(pitchCount)); // number
+        console.log("Type of isOpen: " + typeof(isOpen)); // boolean
+
+        // Prompt user for their name (only on first visit)
+        var visitorName = prompt("أهلاً بك! ما اسمك؟");
+        if (visitorName && visitorName.length > 0) {
+            alert("أهلاً " + visitorName + "! مرحباً بك في ملاعبنا ⚽");
+        }
+    </script>
+</body>
+</html>
